@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parkline · Parking Lot</title><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Parkline home"><span class="brand-icon">P</span>parkline<span class="brand-dot">.</span></a><span class="demo-pill">DEMO / DEFECT LAB</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">PARKING OPERATIONS</p><h1>A space for every arrival.</h1><p class="subtitle">Manage vehicle entries, see your lot, and check out with a receipt.</p></div><div class="live"><span></span><span id="connection">Connecting</span></div></div>
+    <aside class="notice"><strong>Intentional defects included.</strong> This training app contains three documented business-logic bugs. See <a href="/defects.html">the defect guide</a> before using the totals.</aside>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="stats" aria-label="Parking overview">
+      <article><span>TOTAL SPACES</span><strong id="capacity">—</strong><small>Compact city lot</small></article>
+      <article><span>VEHICLES PARKED</span><strong id="occupied">—</strong><small>Currently checked in</small></article>
+      <article class="available"><span>AVAILABLE SPACES</span><strong id="available">—</strong><small>Reported by the parking API</small></article>
+      <article><span>HOURLY RATE</span><strong id="rate">—</strong><small>Per started hour · minimum 1 hour</small></article>
+    </section>
+    <div class="workspace">
+      <section class="entry-card"><p class="eyebrow">WELCOME IN</p><h2>Park a vehicle</h2><p class="muted">An available bay is assigned automatically.</p><form id="entry-form"><label for="plate">Vehicle number plate</label><input id="plate" name="plate" placeholder="e.g. TN01AB1234" minlength="2" maxlength="15" required autocomplete="off"><p class="hint">Letters, numbers, spaces and hyphens.</p><button id="park-button" type="submit">Check in vehicle <span aria-hidden="true">↗</span></button></form><div class="rules"><span>01</span><p>Keep the ticket until exit. Checkout calculates your parking charge.</p></div></section>
+      <section class="lot-card"><div class="section-header"><div><p class="eyebrow">LIVE LOT</p><h2>Your parking bays</h2></div><button id="refresh" class="secondary" type="button">Refresh</button></div><div id="bays" class="bays" aria-label="Parking spaces"></div><div class="legend"><span><i class="free-key"></i> Free bay</span><span><i class="taken-key"></i> Occupied bay</span></div></section>
+    </div>
+    <section class="tickets-card"><div class="section-header"><div><p class="eyebrow">ON THE LOT</p><h2>Active tickets</h2></div><span id="ticket-count" class="count">0 vehicles</span></div><div class="table-scroll"><table><thead><tr><th>VEHICLE</th><th>BAY</th><th>CHECKED IN</th><th>TIME PARKED</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="tickets"></tbody></table></div><p id="empty" class="empty">The lot is quiet. Check in your first vehicle above.</p></section>
+    <section id="receipt" class="receipt" aria-live="polite" hidden><p class="eyebrow">CHECKOUT COMPLETE</p><h2>Your parking receipt</h2><p id="receipt-details"></p><strong id="receipt-fee"></strong><p class="muted">This demo does not process payments.</p></section>
+  </main>
+  <footer><span>Parkline · Spring Boot parking demo</span><a href="/defects.html">3 intentional defects →</a><span>Data resets when the app restarts.</span></footer>
+</body>
+</html>

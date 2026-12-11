@@ -1,0 +1,11 @@
+{
+  "name": "parking-lot-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent parking dashboard with a local API proxy",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test"
+  }
+}
