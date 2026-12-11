@@ -1,6 +1,6 @@
 # Parking Lot Frontend
 
-Independent browser dashboard for the Parking Lot Spring Boot defect lab. The backend remains in the existing `vish251097/parking-lot-springboot` repository.
+Independent browser dashboard for the Parking Lot Spring Boot defect lab. The backend remains in the existing [parking-lot-springboot](https://github.com/vish251097/parking-lot-springboot) repository.
 
 ## Run
 
@@ -38,4 +38,4 @@ Five server tests verify asset serving, file access boundaries, API method/body/
 - `server.cjs`: local static server and API proxy, using only Node built-in modules.
 - `test/`: frontend server tests.
 
-The dashboard and defect guide originate from `vish251097/parking-lot-springboot` at commit `b45d187bb70e2c2d44ac3e4cf5fef750f3675a7a`. The three intentional backend defects are preserved for SDLC exercises.
+The dashboard and defect guide originate from `vish251097/parking-lot-springboot` at commit `b45d187bb70e2c2d44ac3e4cf5fef750f3675a7a`. The guide and dashboard notice describe the original lab baseline. The backend's current `main` already includes the PL-001 to PL-003 fixes merged through SDLC; actual behavior depends on the backend revision you run.
